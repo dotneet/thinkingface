@@ -281,7 +281,7 @@ cutover, or accept the small window if deploys are infrequent.
 
 ## Prerequisites
 
-- Terraform >= 1.9
+- Terraform 1.15.4 exactly (`required_version` in `versions.tf`, the same as `terraform_version` in `.github/workflows/ci.yml`)
 - `gcloud auth application-default login` (or a service account key via
   `GOOGLE_APPLICATION_CREDENTIALS`) with permission to create the resources
   above in the target project
