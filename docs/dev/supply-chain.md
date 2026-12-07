@@ -39,7 +39,8 @@ at the end of this document.
 | Docker base images | tag **and** `@sha256:` digest in the Dockerfiles and compose files | `docker build` / `docker compose` | Renovate |
 | GitHub Actions | commit SHA in `uses:`, version in the trailing comment | — | Renovate reports, a human bumps — see [Running Renovate](#running-renovate) |
 | Renovate itself | `renovatebot/github-action` by commit SHA, and the Renovate image by tag **and** digest in the `renovate-version` input | `docker run`, from inside the action | Renovate reports (via `customManagers`), a human bumps |
-| Terraform providers | `infra/.terraform.lock.hcl` | `terraform init` | Renovate |
+| Terraform providers | `infra/.terraform.lock.hcl` | `terraform init` | manual bump (Renovate's lock file maintenance is off for Terraform since 2026-12-08) |
+| Terraform itself | exact `required_version` in `infra/versions.tf`, `terraform_version` in `.github/workflows/ci.yml` | `hashicorp/setup-terraform` in CI | manual bump, both places together |
 
 **One deliberate exception**: `scripts/docs-demo/` (the throwaway-instance seeding used to
 capture `docs/users/images/` screenshots, see `docs/dev/docs-screenshots.md`) is run with `uv
@@ -61,6 +62,14 @@ existing lockfile (CI, the Docker build) are unaffected: they take exactly what
 it handles, with `internalChecksFilter: "strict"` so the age applies to
 transitive updates too. The one exception is `vulnerabilityAlerts`, which sets
 `minimumReleaseAge: null`: a fix for a known CVE should not wait a week.
+
+Lock file maintenance (the monthly full-lockfile refresh) is not held back by
+`minimumReleaseAge`: it re-resolves every transitive dependency to the newest
+version in range. `bun.lock` is still protected by `bunfig.toml` when it is
+regenerated, but `uv.lock` is not. So `renovate.json` sets `automerge: false`
+for lock file maintenance, and a person reads that PR before it merges. It is
+switched off entirely for Terraform: `infra/.terraform.lock.hcl` changes only
+when someone bumps a provider by hand.
 
 That exception only relaxes Renovate's own choice of version — it does not lift
 bun's quarantine. Renovate refreshes `bun.lock` by running bun in `frontend/`,
