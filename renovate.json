@@ -21,7 +21,7 @@
   "automergeStrategy": "merge-commit",
   "platformAutomerge": false,
   "lockFileMaintenance": {
-    "enabled": true,
+    "enabled": false,
     "schedule": ["before 9am on the first day of the month"]
   },
   "vulnerabilityAlerts": {
