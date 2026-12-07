@@ -336,8 +336,8 @@ jobs:
         with:
           # Pinned rather than `latest`, like bun and golangci-lint above: a
           # terraform release should break CI on a deliberate bump, not on the
-          # morning it ships. Keep this at or above infra/versions.tf's
-          # required_version.
+          # morning it ships. Keep this equal to infra/versions.tf's
+          # required_version (an exact pin).
           terraform_version: "1.15.4"
           # The default wrapper re-emits stdout/stderr as step outputs, which
           # nothing here consumes; without it the log is the plain CLI output.

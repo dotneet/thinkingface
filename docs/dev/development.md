@@ -171,8 +171,8 @@ Two things about the Terraform gate specifically:
 
 - **It skips itself when `terraform` is not installed**, since Terraform is only needed for
   `infra/` and most changes never touch it. The CI `terraform` job always runs, so nothing
-  reaches `main` unchecked — but if you edit `infra/`, install Terraform (at or above
-  `required_version` in `infra/versions.tf`) so you find out before pushing. The first run
+  reaches `main` unchecked — but if you edit `infra/`, install Terraform (exactly
+  the `required_version` in `infra/versions.tf`, currently 1.15.4) so you find out before pushing. The first run
   downloads the providers into `infra/.terraform/`; later runs are near-instant.
   `infra/.terraform.lock.hcl` is committed and records checksums for `linux_amd64` (CI) and
   `darwin_arm64` (dev machines) — after adding or bumping a provider, refresh both with
